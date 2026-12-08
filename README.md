@@ -21,6 +21,7 @@ the page. The extension is the same viewer inside VS Code.
 
 - **Large layouts**: GPU instancing draws repeated cells once. Up to 820M polygons once flattened, a 37 MB file on screen in 0.25 s, and smooth panning and zooming on a 127M polygon layout.
 - **Ports**: photonic and electrical ports stored in the layout's metadata are drawn with orientation arrows, colored by type, and listed for the top cell.
+- **Connections**: see which placed components connect through their ports.
 - **Layer panel**: automatic colors, per-layer toggles, filter, solo, shape counts, bulk show/hide. Load a `.lyp` layer properties file to match your PDK colors.
 - **Inspect**: click a shape, text label or placed cell to see its layer, cell path, instance name, bounding box, area, perimeter and GDSII or OASIS properties.
 - **Hierarchy**: browse the cell tree, frame any cell, outline every placement of it, or show any cell as the new top.
@@ -199,6 +200,16 @@ drawn at every zoom, and ports inside placed cells are drawn once you zoom in
 far enough that 3,000 or fewer are in view. Ports are read from the port
 metadata that Python layout tools store in GDSII and OASIS files. Files without
 it look unchanged.
+
+### Connections
+
+The **Connections** folder lists how the top cell's placements connect, read
+from their ports: two ports connect when they sit at the same point, face each
+other and have the same width. A chain of straights, bends and tapers between
+two components is one row, with the routing it runs through in the row's
+tooltip. Click a row to outline and frame every placement the connection runs
+through. Ports that meet nothing are listed too. Only ports are compared, not
+the layout's geometry.
 
 ### Reload
 

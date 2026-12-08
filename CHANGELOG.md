@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-15
+
+- **See how components connect.** A **Connections** folder lists how the top
+  cell's placements connect, read from where their ports meet: same point,
+  facing each other, same width. Chains of straights, bends and tapers
+  between two components are folded into one row. Click a row to outline and
+  frame the placements it runs through. Ports that meet nothing are listed
+  too. (gds-lens 1.12.0.)
+
 ## [1.15.0] - 2026-12-13
 
 - **Select several things at once.** `Shift`+click adds a shape or placement
