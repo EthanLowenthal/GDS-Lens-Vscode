@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-09
+
+- **Fill is a choice of None, Hatch or Solid.** The Display panel's Infill
+  checkbox is now a row of three buttons. Solid fills every layer flat and
+  translucent. The choice is remembered like the other Display settings.
+- Fills are drawn with small pixel patterns (hatches at several angles,
+  dots, cross-hatches, grids) that stay sharp at any zoom, and a `.lyp`
+  file's fill pattern for a layer, including its custom patterns, is used.
+  (gds-lens 1.9.0.)
+
 ## [1.12.0] - 2026-12-08
 
 - **Measure the angle between two edges.** A new **Angle** mode, next to Pan

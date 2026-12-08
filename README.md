@@ -111,7 +111,7 @@ every layout you open after that, until you click ✕ on its row to unload it.
 
 | Control | Effect |
 | --- | --- |
-| **Infill** | Hatched layer fill on or off |
+| **Fill** | **None**, **Hatch** (each layer's fill pattern) or **Solid** (flat, translucent) |
 | **Text** | Draw the layout's `TEXT` labels in their layer's color. Off by default. |
 | **Ports** | Draw ports stored in the layout's metadata. Off by default. |
 | **Merge Overlaps** | Draw each layer as the union of its polygons, without internal edges |
@@ -121,7 +121,7 @@ every layout you open after that, until you click ✕ on its row to unload it.
 | **Reset View** | Refit the layout to the window |
 | **Keyboard Shortcuts** | List the viewer's keyboard shortcuts |
 
-Infill, Text, Ports, Merge Overlaps and Grid are remembered: the next layout
+Fill, Text, Ports, Merge Overlaps and Grid are remembered: the next layout
 you open starts with them set the way you left them.
 
 ### Saved views
