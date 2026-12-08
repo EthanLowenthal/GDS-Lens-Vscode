@@ -1,0 +1,114 @@
+# Releases the extension for each gds-lens version the library's own release
+# queue publishes.
+#
+# The branch elowenthal/release-queue holds one commit per release, with the
+# subject `Move to gds-lens X.Y.Z`. It changes the README, CHANGELOG.md (with
+# the heading `## [<extension version>] - date` already in place) and the
+# sources, but never package.json or package-lock.json.
+#
+# Every two hours this finds the first queued commit for a gds-lens newer than
+# the one package.json asks for. Once npm has that version, it cherry-picks
+# the commit onto main with the dependency moved to it, then commits the
+# extension version from the changelog heading, and pushes main and the
+# `v<version>` tag. The tag starts publish.yml. The changelog keeps the queued
+# date: changing it would make the next release's cherry-pick conflict.
+#
+# The push uses the RELEASE_TOKEN secret (a fine-grained token with Contents
+# read and write on this repository), not GITHUB_TOKEN: a tag pushed with
+# GITHUB_TOKEN does not start other workflows, so nothing would publish.
+#
+# To stop the queue, disable this workflow. A run that fails (a conflicting
+# cherry-pick, lint or tests) pushes nothing.
+
+name: Release queue
+
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-queue
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Apply the next queued release if its gds-lens is out
+        id: apply
+        env:
+          QUEUE: elowenthal/release-queue
+        run: |
+          set -euo pipefail
+          git fetch origin "$QUEUE" --tags
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          current="$(jq -r '.devDependencies["gds-lens"]' package.json | sed 's/^[^0-9]*//')"
+          base="$(git merge-base HEAD "origin/$QUEUE")"
+          next="" sha=""
+          while read -r commit subject; do
+            if [[ "$subject" =~ ^Move\ to\ gds-lens\ ([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+              lens="${BASH_REMATCH[1]}"
+              newest="$(printf '%s\n%s\n' "$current" "$lens" | sort -V | tail -1)"
+              if [ "$lens" != "$current" ] && [ "$newest" = "$lens" ]; then
+                next="$lens" sha="$commit"
+                break
+              fi
+            fi
+          done < <(git log --reverse --format='%H %s' "$base..origin/$QUEUE")
+
+          if [ -z "$next" ]; then
+            echo "Nothing queued after gds-lens $current."
+            exit 0
+          fi
+          if [ "$(npm view "gds-lens@$next" version 2>/dev/null || true)" != "$next" ]; then
+            echo "Next is gds-lens $next, not on npm yet."
+            exit 0
+          fi
+
+          git cherry-pick --no-commit "$sha"
+          npm install --save-dev "gds-lens@^$next"
+          git add -A
+          git commit -C "$sha"
+
+          version="$(sed -n 's/^## \[\([0-9]*\.[0-9]*\.[0-9]*\)\] - .*$/\1/p' CHANGELOG.md | head -1)"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "::error::v$version is already tagged; the queued CHANGELOG.md heading is wrong."
+            exit 1
+          fi
+          npm version "$version" --no-git-tag-version
+          body="$(git log -1 --format=%b "$sha")"
+          git commit -a -m "$version" -m "${body%.} (gds-lens $next)."
+          git tag "v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check
+        if: steps.apply.outputs.version
+        run: |
+          npm ci
+          npm run lint -- --max-warnings=0
+          npm run compile
+          npm test
+
+      - name: Push
+        if: steps.apply.outputs.version
+        run: |
+          git push origin HEAD:main
+          git push origin "v${{ steps.apply.outputs.version }}"
