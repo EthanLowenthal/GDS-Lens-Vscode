@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-13
+
+- **Select several things at once.** `Shift`+click adds a shape or placement
+  to the selection, or removes it. Every selected item is outlined.
+- A **Spotlight** toggle in Display dims everything outside the selection.
+  It is remembered like the other Display settings.
+- With the hierarchy panel open, selecting a placement on the canvas opens
+  the tree to its row.
+- **Faster when zoomed out.** A placed copy of a repeated cell smaller than
+  3 pixels across is drawn as one filled box in its main layer's color, so a
+  layout full of small repeated cells shows where they are and draws about
+  twice as fast at full view. (gds-lens 1.11.0.)
+
 ## [1.14.0] - 2026-12-11
 
 - **Select placed cells, not just shapes.** A new **Select** row under Mode

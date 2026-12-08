@@ -20,7 +20,8 @@ lists every property in full. With Display > Text on, click a label's text to
 see the label. Click the same spot again for the shape underneath.
 
 To select whole placed cells instead of shapes, set **Select** under Mode to
-**Cell** or **Auto**. `Alt`+click selects one level up.
+**Cell** or **Auto**. `Alt`+click selects one level up, and `Shift`+click
+adds to the selection.
 
 In the hierarchy, click a row to frame that cell and outline every placement
 of it. Click **⤒** on a row to show that cell as the new top.

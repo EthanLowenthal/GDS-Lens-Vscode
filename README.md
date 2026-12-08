@@ -89,6 +89,14 @@ outlined as the pointer moves. `Alt`+click selects one level up: the placement
 that holds the current selection. In the card's path, click any step to
 select that placement.
 
+`Shift`+click adds a shape or placement to the selection, or removes one that
+is already in it. Every selected item is outlined and the card says how many
+are selected. With the hierarchy panel open, selecting a placement opens the
+tree to its row.
+
+Far out, a placed copy of a repeated cell smaller than 3 pixels across is drawn
+as one filled box in its main layer's color.
+
 The first click in a layout reads the file's hierarchy once, which takes about
 as long as opening it; clicks after that are immediate.
 
@@ -130,13 +138,14 @@ every layout you open after that, until you click ✕ on its row to unload it.
 | **Text** | Draw the layout's `TEXT` labels in their layer's color. Off by default. |
 | **Ports** | Draw ports stored in the layout's metadata. Off by default. |
 | **Merge Overlaps** | Draw each layer as the union of its polygons, without internal edges |
+| **Spotlight** | Dim everything outside the selection |
 | **Grid** | Reference grid at a round nm, µm, or mm step that follows the zoom |
 | **Load .lyp File** | Custom layer colors |
 | **Load Marker File** | DRC/LVS marker database |
 | **Reset View** | Refit the layout to the window |
 | **Keyboard Shortcuts** | List the viewer's keyboard shortcuts |
 
-Fill, Text, Ports, Merge Overlaps and Grid are remembered: the next layout
+Fill, Text, Ports, Merge Overlaps, Spotlight and Grid are remembered: the next layout
 you open starts with them set the way you left them.
 
 ### Saved views
@@ -261,6 +270,7 @@ open a network port. GDS Lens ignores the `libraries`, `l2n`, `technology` and
 | `M` | Switch between Pan and Distance |
 | `Esc` | Clear the find query, abandon a measurement, clear finished rulers, or clear cell outlines |
 | `Alt`+click | Select the placement one level up |
+| `Shift`+click | Add to or remove from the selection |
 | `Alt` | Place a measure point without snapping |
 | `Shift` | Constrain a measure point to horizontal or vertical |
 | `[` `]` | Step through marker violations |

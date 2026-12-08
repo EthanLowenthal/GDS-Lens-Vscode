@@ -14,11 +14,11 @@ test('shared.cjs: nothing saved posts null, saving keeps only known boolean togg
     shared.postDisplayPrefs(context, (m) => posted.push(m));
     assert.deepStrictEqual(posted[0], { type: 'displayPrefs', prefs: null });
 
-    shared.saveDisplayPrefs(context, { showPorts: true, showGrid: false, solidFill: true, showText: 'yes', evil: 'x'.repeat(10) });
-    assert.deepStrictEqual(context.globalState.get('GDS-Lens.displayPrefs'), { solidFill: true, showPorts: true, showGrid: false });
+    shared.saveDisplayPrefs(context, { showPorts: true, showGrid: false, solidFill: true, spotlight: false, showText: 'yes', evil: 'x'.repeat(10) });
+    assert.deepStrictEqual(context.globalState.get('GDS-Lens.displayPrefs'), { solidFill: true, showPorts: true, spotlight: false, showGrid: false });
 
     shared.postDisplayPrefs(context, (m) => posted.push(m));
-    assert.deepStrictEqual(posted[1], { type: 'displayPrefs', prefs: { solidFill: true, showPorts: true, showGrid: false } });
+    assert.deepStrictEqual(posted[1], { type: 'displayPrefs', prefs: { solidFill: true, showPorts: true, spotlight: false, showGrid: false } });
 });
 
 test('webview-host.js: loadDisplay resolves from the first push, saveDisplay posts', async () => {

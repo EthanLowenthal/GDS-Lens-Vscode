@@ -128,7 +128,7 @@ function setAutoReload(enabled) {
 // viewer opened afterwards. Global for the same reason as the .lyp: they are
 // about how layouts are drawn, not about one layout.
 const DISPLAY_PREFS_KEY = 'GDS-Lens.displayPrefs';
-const DISPLAY_PREF_NAMES = ['showInfill', 'solidFill', 'showText', 'showPorts', 'mergeOverlaps', 'showGrid'];
+const DISPLAY_PREF_NAMES = ['showInfill', 'solidFill', 'showText', 'showPorts', 'mergeOverlaps', 'spotlight', 'showGrid'];
 
 // Sent whether or not anything is stored: the viewer's loadDisplay resolves
 // on this message, and null leaves its defaults alone.
