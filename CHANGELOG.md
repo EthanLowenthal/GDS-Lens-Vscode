@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-08
+
 - **Measure the angle between two edges.** A new **Angle** mode, next to Pan
   and Distance: click two edges of the layout's shapes to see the angle
   between them and the closest distance between the edges. The edge under the
