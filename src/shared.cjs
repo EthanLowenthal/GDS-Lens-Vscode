@@ -123,12 +123,12 @@ function setAutoReload(enabled) {
         .update('autoReload', enabled, vscode.ConfigurationTarget.Global);
 }
 
-// globalState key holding the viewer's Display toggles (Infill, Text, Ports,
+// globalState key holding the viewer's Display toggles (Fill, Text, Ports,
 // Merge Overlaps, Grid), saved whenever the user flips one and sent to every
 // viewer opened afterwards. Global for the same reason as the .lyp: they are
 // about how layouts are drawn, not about one layout.
 const DISPLAY_PREFS_KEY = 'GDS-Lens.displayPrefs';
-const DISPLAY_PREF_NAMES = ['showInfill', 'showText', 'showPorts', 'mergeOverlaps', 'showGrid'];
+const DISPLAY_PREF_NAMES = ['showInfill', 'solidFill', 'showText', 'showPorts', 'mergeOverlaps', 'showGrid'];
 
 // Sent whether or not anything is stored: the viewer's loadDisplay resolves
 // on this message, and null leaves its defaults alone.
