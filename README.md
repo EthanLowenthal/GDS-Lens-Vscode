@@ -132,10 +132,17 @@ closing the file.
 
 ### Measure
 
-Press `M` to switch to Measure mode. Click two points to read the distance,
+Press `M` to switch to Distance mode. Click two points to read the distance,
 Δx, Δy, and angle. Points snap to the nearest vertex or edge. Hold `Alt` to
 place a point freely, or `Shift` to constrain to horizontal or vertical.
 Finished rulers stay on the canvas until you clear them with `Esc`.
+
+To measure the angle between two edges, choose **Angle** in the Mode row and
+click two edges of the layout's shapes. The edge under the pointer is
+highlighted before you click. The label shows the angle between the edges,
+with an arc where their lines meet, and the closest distance between them.
+The edges are read from the file's own coordinates, so the angle is exact.
+Dragging still pans in Angle mode.
 
 ### Coordinates
 
@@ -236,7 +243,7 @@ open a network port. GDS Lens ignores the `libraries`, `l2n`, `technology` and
 | `H` | Show or hide the hierarchy panel |
 | `/` | Open the find box and type in it |
 | `↑` `↓` `Enter` | Walk the find results and pick one |
-| `M` | Switch between Pan and Measure |
+| `M` | Switch between Pan and Distance |
 | `Esc` | Clear the find query, abandon a measurement, clear finished rulers, or clear cell outlines |
 | `Alt` | Place a measure point without snapping |
 | `Shift` | Constrain a measure point to horizontal or vertical |
@@ -262,7 +269,7 @@ and its **Customize...** button opens Keyboard Shortcuts filtered to GDS Lens.
 | **GDS Lens: Compare Current Layout With...** | Compare the layout you have open against another you pick |
 | **GDS Lens: Toggle Hierarchy** | Show or hide the hierarchy panel |
 | **GDS Lens: Find Cell or Label** | Open the find box |
-| **GDS Lens: Toggle Measure Mode** | Switch between Pan and Measure |
+| **GDS Lens: Toggle Distance Mode** | Switch between Pan and Distance |
 | **GDS Lens: Previous Marker** / **Next Marker** | Step through marker violations |
 | **GDS Lens: Show Keyboard Shortcuts** | List the viewer's keyboard shortcuts |
 | **GDS Lens: Get Started** | Open the getting-started walkthrough |

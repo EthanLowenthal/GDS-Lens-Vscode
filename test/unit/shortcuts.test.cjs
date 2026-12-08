@@ -42,7 +42,7 @@ test('buildShortcutRows from package.json, editor and compare', () => {
     assert.deepStrictEqual(rows.map((r) => [r.label, r.keys.mac, r.keys.win, r.keys.linux]), [
         ['Show or hide the cell hierarchy', 'H', 'H', 'H'],
         ['Find a cell or label', '/', '/', '/'],
-        ['Turn measure mode on or off', 'M', 'M', 'M'],
+        ['Turn Distance mode on or off', 'M', 'M', 'M'],
         ['Previous marker', '[', '[', '['],
         ['Next marker', ']', ']', ']'],
         ['Go to a coordinate', '⌃G', 'Ctrl+G', 'Ctrl+G'],

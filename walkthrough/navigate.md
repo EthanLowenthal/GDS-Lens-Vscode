@@ -6,7 +6,7 @@ Drag to pan and scroll to zoom.
 | --- | --- |
 | `H` | Show or hide the cell hierarchy |
 | `/` | Find a cell or text label by name |
-| `M` | Switch between Pan and Measure |
+| `M` | Switch between Pan and Distance |
 | `Esc` | Clear the search, rulers or cell outlines |
 | `[` `]` | Step through DRC markers |
 | `Ctrl+G` | Go to a coordinate |

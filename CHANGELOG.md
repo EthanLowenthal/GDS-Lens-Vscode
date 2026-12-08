@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+- **Measure the angle between two edges.** A new **Angle** mode, next to Pan
+  and Distance: click two edges of the layout's shapes to see the angle
+  between them and the closest distance between the edges. The edge under the
+  pointer is highlighted before you click, and the angle comes from the file's
+  own coordinates. Edge pairs stay on the canvas like rulers until you clear
+  them with `Esc`.
+- Measure mode is now called **Distance**, and its command **GDS Lens:
+  Toggle Distance Mode**. `M` still switches to it.
+- **Larger layouts open.** Layouts load in far less memory and somewhat
+  faster: a flat rectangle now costs about 56 bytes at the load's peak, down
+  from about 430, so about 20 million fit where about 10 million did before.
+  Selecting shapes on a large layout also uses less memory.
+- A curve whose outline has collinear or repeated points no longer has its
+  fill drawn in extra pieces. (gds-lens 1.8.0.)
+
 ## [1.11.3] - 2026-11-05
 
 - The **Get Started** walkthrough has a step for DRC and LVS markers, and the
