@@ -22,7 +22,7 @@ the page. The extension is the same viewer inside VS Code.
 - **Large layouts**: GPU instancing draws repeated cells once. Up to 820M polygons once flattened, a 37 MB file on screen in 0.25 s, and smooth panning and zooming on a 127M polygon layout.
 - **Ports**: photonic and electrical ports stored in the layout's metadata are drawn with orientation arrows, colored by type, and listed for the top cell.
 - **Layer panel**: automatic colors, per-layer toggles, filter, solo, shape counts, bulk show/hide. Load a `.lyp` layer properties file to match your PDK colors.
-- **Inspect**: click a shape or text label to see its layer, cell path, bounding box, area, perimeter and GDSII or OASIS properties.
+- **Inspect**: click a shape, text label or placed cell to see its layer, cell path, instance name, bounding box, area, perimeter and GDSII or OASIS properties.
 - **Hierarchy**: browse the cell tree, frame any cell, outline every placement of it, or show any cell as the new top.
 - **Live preview**: a Python layout script's `show()` call opens or reloads the layout in VS Code.
 - **Find**: search cells and text labels by name.
@@ -73,6 +73,21 @@ With **Display > Text** on, labels can be selected too: click a label's text.
 Its card shows the text, layer, cell path and anchor position, and **Center**
 centers on the anchor. A label and a shape under the same point are stepped
 through together, the label first when you click on its text.
+
+The **Select** row, under Mode, sets what a click selects:
+
+| Select | A click selects |
+| --- | --- |
+| **Shape** | The shape, as above (the default) |
+| **Cell** | The placement in the top cell that holds the shape |
+| **Auto** | The outermost placement the layout gives an instance name, else the same as Cell |
+
+A selected placement is outlined, and its card shows its instance name, cell,
+path, bounding box and size. Instance names are read from property 0 of each
+reference. With Select on Cell or Auto, the placement a click would select is
+outlined as the pointer moves. `Alt`+click selects one level up: the placement
+that holds the current selection. In the card's path, click any step to
+select that placement.
 
 The first click in a layout reads the file's hierarchy once, which takes about
 as long as opening it; clicks after that are immediate.
@@ -245,6 +260,7 @@ open a network port. GDS Lens ignores the `libraries`, `l2n`, `technology` and
 | `↑` `↓` `Enter` | Walk the find results and pick one |
 | `M` | Switch between Pan and Distance |
 | `Esc` | Clear the find query, abandon a measurement, clear finished rulers, or clear cell outlines |
+| `Alt`+click | Select the placement one level up |
 | `Alt` | Place a measure point without snapping |
 | `Shift` | Constrain a measure point to horizontal or vertical |
 | `[` `]` | Step through marker violations |

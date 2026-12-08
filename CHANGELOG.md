@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-11
+
+- **Select placed cells, not just shapes.** A new **Select** row under Mode
+  picks what a click selects: **Shape** (as before), **Cell** (the placement
+  in the top cell that holds the shape) or **Auto** (the outermost placement
+  the layout gives an instance name). The card shows the placement's
+  instance name, cell, path, box and size, and the placement under the
+  pointer is outlined before you click.
+- `Alt`+click selects one level up, and each step of the card's path selects
+  that placement. (gds-lens 1.10.0.)
+
 ## [1.13.0] - 2026-12-09
 
 - **Fill is a choice of None, Hatch or Solid.** The Display panel's Infill
