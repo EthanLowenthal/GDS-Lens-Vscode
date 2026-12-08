@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-17
+
+- **Show schematic**, in the Connections folder, draws the top cell's
+  connections as a diagram: a box per component where it sits in the layout,
+  with its instance and cell names; each port on the side it faces, named
+  and colored by type, hollow when it meets nothing; a tag per pin of the
+  cell; and a line per connection, with routing left out. Hover a box to
+  outline its placement and bring out its lines, click to frame it,
+  double-click to show its cell as the new top. Click a line to outline the
+  routing it stands for. Scroll to zoom, drag to pan, and **Expand** for a
+  larger panel. (gds-lens 1.13.0.)
+
 ## [1.16.0] - 2026-12-15
 
 - **See how components connect.** A **Connections** folder lists how the top
